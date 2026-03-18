@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PlaceIO.Migrations
+namespace PlaceIO.Server.Migrations
 {
     /// <inheritdoc />
     public partial class Init : Migration

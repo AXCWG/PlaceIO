@@ -2,22 +2,25 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using PlaceIO;
+using PlaceIO.Server;
 
 #nullable disable
 
-namespace PlaceIO.Migrations
+namespace PlaceIO.Server.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    partial class AppDbContextModelSnapshot : ModelSnapshot
+    [Migration("20260318060815_Init")]
+    partial class Init
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.5");
 
-            modelBuilder.Entity("PlaceIO.Models.Pixel", b =>
+            modelBuilder.Entity("PlaceIO.Server.Models.Pixel", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +54,7 @@ namespace PlaceIO.Migrations
                     b.ToTable("Pixels");
                 });
 
-            modelBuilder.Entity("PlaceIO.Models.User", b =>
+            modelBuilder.Entity("PlaceIO.Server.Models.User", b =>
                 {
                     b.Property<long>("Uid")
                         .ValueGeneratedOnAdd()
@@ -80,16 +83,16 @@ namespace PlaceIO.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("PlaceIO.Models.Pixel", b =>
+            modelBuilder.Entity("PlaceIO.Server.Models.Pixel", b =>
                 {
-                    b.HasOne("PlaceIO.Models.User", "Owner")
+                    b.HasOne("PlaceIO.Server.Models.User", "Owner")
                         .WithMany("PixelsOwned")
                         .HasForeignKey("OwnerId");
 
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("PlaceIO.Models.User", b =>
+            modelBuilder.Entity("PlaceIO.Server.Models.User", b =>
                 {
                     b.Navigation("PixelsOwned");
                 });

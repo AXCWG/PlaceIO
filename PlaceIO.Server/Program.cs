@@ -1,8 +1,9 @@
 using AXExpansion.AXHelper.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PlaceIO;
-using PlaceIO.Models;
+using PlaceIO.Server;
+using PlaceIO.Server.Models;
+
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSwaggerGen();

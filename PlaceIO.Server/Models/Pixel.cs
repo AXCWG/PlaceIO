@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace PlaceIO.Models;
+namespace PlaceIO.Server.Models;
 
 [PrimaryKey(nameof(Id))]
 public class Pixel

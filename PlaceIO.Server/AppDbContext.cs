@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using PlaceIO.Models;
+using PlaceIO.Server.Models;
 
-namespace PlaceIO;
+namespace PlaceIO.Server;
 
 public class AppDbContext  : DbContext
 {

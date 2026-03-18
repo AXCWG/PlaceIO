@@ -1,8 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using AXExpansion.AXHelper.Extensions;
 using Microsoft.EntityFrameworkCore;
 
-namespace PlaceIO.Models;
+namespace PlaceIO.Server.Models;
 
 [PrimaryKey(nameof(Uid))]
 public class User
