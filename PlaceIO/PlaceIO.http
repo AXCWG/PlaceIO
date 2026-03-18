@@ -1,0 +1,6 @@
+@PlaceIO_HostAddress = http://localhost:5258
+
+GET {{PlaceIO_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
